@@ -57,145 +57,22 @@ h2 (10.0.1.11) ---+      10.0.2.1 ---- 10.0.2.2             +--- h4 (10.0.3.11)
 
 ## Tools and Technologies
 
-| Tool            | Version          | Purpose                                              |
-| --------------- | ---------------- | ---------------------------------------------------- |
-| Ubuntu          | 24.04            | Operating system                                     |
-| VirtualBox      | [TO BE FILLED]   | Virtual machine environment                          |
-| Python 3        | [TO BE FILLED]   | Experiment automation and analysis                   |
-| Mininet         | [TO BE FILLED]   | Network emulation                                    |
-| Open vSwitch    | [TO BE FILLED]   | Virtual network switching                            |
-| Linux TCP stack | [TO BE FILLED]   | Real TCP congestion control                          |
-| `iperf3`        | [TO BE FILLED]   | TCP traffic generation and throughput measurement    |
-| `ss`            | [TO BE FILLED]   | Congestion window and RTT monitoring                 |
-| `tc` / `netem`  | [TO BE FILLED]   | Network configuration and delay emulation            |
-| `tcpdump`       | [TO BE FILLED]   | Packet capture                                       |
-| Wireshark       | [TO BE FILLED]   | Packet inspection and visualization                  |
-| TShark          | [TO BE FILLED]   | Command-line packet analysis                         |
-| Pandas          | [TO BE FILLED]   | Data processing and statistical analysis             |
-| Matplotlib      | [TO BE FILLED]   | Graph generation                                     |
-
-## Prerequisites and Installation
-
-### System Requirements
-
-- Ubuntu 24.04 or a compatible Linux environment.
-- Python 3.
-- Mininet.
-- Open vSwitch.
-- `iperf3`.
-- `tcpdump`.
-- TShark.
-- Wireshark.
-- Pandas.
-- Matplotlib.
-
-### Installation Steps
-
-1. Install the system dependencies.
-
-   ```bash
-   sudo apt update
-   sudo apt install mininet openvswitch-switch iperf3 tcpdump tshark wireshark python3-venv
-   ```
-
-2. Verify TCP congestion control support.
-
-   ```bash
-   sysctl net.ipv4.tcp_available_congestion_control
-   ```
-
-   The environment must support `reno`, `cubic` and `bbr`. If BBR is unavailable, load its kernel module:
-
-   ```bash
-   sudo modprobe tcp_bbr
-   ```
-
-3. Create and activate a Python virtual environment.
-
-   ```bash
-   python3 -m venv .venv
-   source .venv/bin/activate
-   ```
-
-4. Install the Python dependencies.
-
-   ```bash
-   pip install pandas matplotlib
-   ```
-
-> Note: Mininet uses the system Python installation. Mininet experiment scripts are therefore executed using `sudo python3`, while Python analysis scripts are executed inside the activated virtual environment.
-
-## Usage
-
-Run the following commands from the repository root.
-
-### Main TCP Experiments
-
-```bash
-sudo python3 -m measurement.run_experiment
-```
-
-### Statistical Analysis
-
-```bash
-python3 analysis/analyze_results.py
-```
-
-### Main Performance Graphs
-
-```bash
-python3 analysis/plot_results.py
-```
-
-### CWND and RTT Measurements
-
-```bash
-sudo python3 -m measurement.collect_cwnd_rtt
-```
-
-Generate the corresponding graphs:
-
-```bash
-python3 analysis/plot_cwnd_rtt.py
-```
-
-### Same-Algorithm Fairness Analysis
-
-```bash
-sudo python3 -m measurement.competing_flows
-```
-
-Generate the fairness graphs:
-
-```bash
-python3 analysis/plot_fairness.py
-```
-
-### Extended Mixed-Algorithm Fairness Analysis
-
-The extended mixed-algorithm experiment uses the competing-flow measurement implementation with its extended configuration. Generate the corresponding graphs:
-
-```bash
-python3 analysis/plot_fairness_extended.py
-```
-
-### Bufferbloat Experiments
-
-```bash
-sudo python3 -m measurement.collect_bufferbloat
-```
-
-Generate the bufferbloat graph:
-
-```bash
-python3 analysis/plot_bufferbloat.py
-```
-
-### Tahoe vs Reno Simulation
-
-```bash
-python3 simulator/tahoe_reno.py
-```
+| Tool            | Purpose                                              |
+| --------------- | ---------------------------------------------------- |
+| Ubuntu          | Operating system                                     |
+| VirtualBox      | Virtual machine environment                          |
+| Python 3        | Experiment automation and analysis                   |
+| Mininet         | Network emulation                                    |
+| Open vSwitch    | Virtual network switching                            |
+| Linux TCP stack | Real TCP congestion control                          |
+| `iperf3`        | TCP traffic generation and throughput measurement    |
+| `ss`            | Congestion window and RTT monitoring                 |
+| `tc` / `netem`  | Network configuration and delay emulation            |
+| `tcpdump`       | Packet capture                                       |
+| Wireshark       | Packet inspection and visualization                  |
+| TShark          | Command-line packet analysis                         |
+| Pandas          | Data processing and statistical analysis             |
+| Matplotlib      | Graph generation                                     |
 
 ## Configuration
 
@@ -405,4 +282,3 @@ The following metrics are collected:
 - Individual flow throughput.
 - Total throughput.
 - Individual flow retransmissions.
--
