@@ -83,14 +83,6 @@ Receiver throughput generally ranged from approximately 8.2 Mbps to 9.3 Mbps acr
 | CUBIC     | 0.047                                                    |
 | BBR       | 0.059                                                    |
 
-![Throughput comparison of Reno, CUBIC and BBR](plots/throughput_comparison.png)
-
-*Figure 1: Throughput comparison of Reno, CUBIC and BBR.*
-
-![Congestion window over time for Reno, CUBIC and BBR](plots/cwnd_vs_time.png)
-
-*Figure 2: Congestion window over time at 100 ms RTT and 1x BDP.*
-
 ### Fairness
 
 Average Jain's Fairness Index for two competing flows of the same algorithm (a value closer to 1 indicates a more equal bandwidth split):
@@ -112,10 +104,6 @@ Mixed-algorithm results under equal and unequal RTT:
 - Fairness fell for CUBIC / BBR and rose for Reno / BBR and Reno / CUBIC under unequal RTT, so the effect of RTT asymmetry depends on the algorithm pair.
 - All three pairs showed higher average retransmissions under unequal RTT.
 
-![Jain's Fairness Index for mixed-algorithm flows](plots/fairness_extended_jain.png)
-
-*Figure 3: Jain's Fairness Index for mixed-algorithm flows.*
-
 ### Bufferbloat
 
 | Buffer Size | Queue Size (packets) | Average Baseline RTT (ms) | Average Loaded RTT (ms) | Additional Delay (ms) |
@@ -125,14 +113,6 @@ Mixed-algorithm results under equal and unequal RTT:
 | 2x BDP      | 167                  | 102.99                    | 339.47                  | 236.48                |
 
 Larger buffers did not improve throughput and substantially increased latency under sustained traffic: additional delay grew from 13.55 ms at 0.5x BDP to 236.48 ms at 2x BDP.
-
-![Additional delay versus buffer size](plots/bufferbloat_delay.png)
-
-*Figure 4: Additional delay as a function of bottleneck buffer size.*
-
-![Congestion window behavior of TCP Tahoe and TCP Reno](plots/tahoe_vs_reno.png)
-
-*Figure 5: Tahoe vs Reno congestion window behavior in the educational simulation.*
 
 ## Quick Start
 
